@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Book</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Add New Book</h1>
+    <p>Enter book information below</p>
+
+    <form method="POST" action="/add_book">
+
+        <label>Book Title</label>
+        <input type="text" name="title" placeholder="Enter book title" required>
+
+        <label>ISBN</label>
+        <input type="text" name="isbn" placeholder="Enter ISBN">
+
+        <label>Author</label>
+        <select name="author_id">
+            <option value="">Select Author</option>
+            {% for author in authors %}
+            <option value="{{ author.author_id }}">
+                {{ author.author_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Category</label>
+        <select name="category_id">
+            <option value="">Select Category</option>
+            {% for category in categories %}
+            <option value="{{ category.category_id }}">
+                {{ category.category_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Publisher</label>
+        <select name="publisher_id">
+            <option value="">Select Publisher</option>
+            {% for publisher in publishers %}
+            <option value="{{ publisher.publisher_id }}">
+                {{ publisher.publisher_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Publication Year</label>
+        <input type="number" name="publication_year"
+               min="1000" max="9999" placeholder="e.g. 2026">
+
+        <label>Quantity</label>
+        <input type="number" name="quantity"
+               min="1" placeholder="Enter quantity" required>
+
+        <label>Shelf Number</label>
+        <input type="text" name="shelf_number"
+               placeholder="Enter shelf number">
+
+        <button type="submit">Save Book</button>
+
+    </form>
+
+    <a href="/books">Back to Books</a>
+
+</div>
+
+</body>
+</html>

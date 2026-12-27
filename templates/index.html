@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>LIBRARY BOOK BORROWING AND MANAGEMENT SYSTEM</h1>
+
+        <p>Welcome to Library Management System</p>
+
+        <div class="dashboard">
+
+            <h2>Dashboard Overview</h2>
+
+            <p>Manage your library easily.</p>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Books</h3>
+                    <p>{{ total_books }}</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Members</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Borrowed Books</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Returned Books</h3>
+                    <p>0</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-buttons">
+
+                <a href="/books">
+                    <button>Manage Books</button>
+                </a>
+
+                <a href="/members">
+                    <button>Manage Members</button>
+                </a>
+
+                <a href="/borrow">
+                    <button>Borrow Books</button>
+                </a>
+
+                <a href="/returns">
+                    <button>Return Books</button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
